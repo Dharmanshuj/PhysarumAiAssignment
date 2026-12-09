@@ -115,13 +115,20 @@ python -m e1_dependencies.demo
 python -m e6_mcp_tool.demo
 ```
 
-The `AGENTS.md` instructions are guidance, not a security boundary. `.github/workflows/ci.yml` defines local-project CI checks, but no remote workflow success or branch-protection setting is claimed. See [D2 quality gates](docs/d2-quality-gates.md) and the [Update 2 extension report](docs/Update_2_Extend.md).
+The unfiltered Bandit scan reports seven Low subprocess-related warnings and
+exits nonzero; the `-ll` CI gate passes with no Medium or High findings. See
+the [final acceptance verification](docs/final-verification.md) for the review
+and limitations. The `AGENTS.md` instructions are guidance, not a security
+boundary. `.github/workflows/ci.yml` defines local-project CI checks, but no
+remote workflow success or branch-protection setting is claimed. See
+[D2 quality gates](docs/d2-quality-gates.md) and the
+[Update 2 extension report](docs/Update_2_Extend.md).
 
 ## Project files and verification
 
 - `e1_dependencies/`: E1 task models, SQLite repository, scheduler, local Git execution, API, and demo.
 - `e6_mcp_tool/`: E6 JWT authentication, mock billing API, bounded HTTP client, MCP server/client, token utility, and demo.
 - `tests/`: E1 and E6 unit, concurrency, Git, HTTP, and real MCP stdio tests.
-- `docs/`: stage-specific verification reports and reference-platform integration recommendations.
+- `docs/`: final acceptance and stage-specific verification reports, plus reference-platform integration recommendations.
 
 All verification described in the reports is automated evidence from the local environment. It is not a claim of manual author verification, remote CI success, production deployment, or independent human security approval.

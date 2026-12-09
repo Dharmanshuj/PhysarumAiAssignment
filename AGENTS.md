@@ -18,7 +18,8 @@ patterns. Do not treat passing tests as proof that a change is safe or correct.
 - `e6_mcp_tool/`: billing API, JWT validation, bounded HTTP client, MCP stdio
   server/client, token utility, and demonstration.
 - `tests/`: E1 and E6 unit, integration, concurrency, Git, HTTP, and MCP tests.
-- `docs/`: E1/E6 verification reports and D2 quality-gate documentation.
+- `docs/`: final acceptance report, E1/E6 verification reports, D2 quality gates,
+  and reference-platform integration recommendations.
 - `.github/workflows/ci.yml`: independent CI quality checks.
 - `.github/pull_request_template.md`: evidence and reviewer checklist.
 
