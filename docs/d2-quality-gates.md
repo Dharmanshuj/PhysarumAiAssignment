@@ -198,14 +198,13 @@ Bandit and dependency-audit tools were available in the separate Python
 ### Final results
 
 - `.\\.venv\\Scripts\\python.exe --version`: **Python 3.12.3**.
-- `.\\.venv\\Scripts\\python.exe -m pytest -v`: **205 passed**, 0 failed,
-  0 skipped; 78.66 seconds.
+- `.\\.venv\\Scripts\\python.exe -m pytest -q`: **205 passed**, 0 failed,
+  0 skipped; 77.05 seconds.
 - `.\\.venv\\Scripts\\python.exe -m pytest --cov=e1_dependencies
-  --cov=e6_mcp_tool --cov-report=term-missing --cov-report=xml
-  --cov-fail-under=80`: **205 passed**, 0 failed, 0 skipped; **82.78%
-  combined coverage (1,101/1,330 statements)**; 80% floor passed; XML report
-  generated.
-- Ruff 0.17.6 `check .`: **passed**. `format --check .`: **passed**; 38 files
+  --cov=e6_mcp_tool --cov-report=term-missing --cov-fail-under=80`: **205 passed**,
+  0 failed, 0 skipped; **82.71% combined coverage (1,100/1,330 statements)**;
+  80% floor passed.
+- Ruff 0.17.6 `check .`: **passed**. `format --check .`: **passed**; 39 files
   already formatted.
 - Bandit 1.9.4 (Python 3.14.0), unfiltered scan: **7 Low, 0 Medium, 0 High**;
   two reviewed B608 findings are specifically suppressed. The unfiltered
@@ -259,17 +258,25 @@ remote run.
 
 ## 13. Proposed improvements for the original reference repositories
 
-These are recommendations only; the original repositories were not modified:
+The two reference projects are available beside this standalone repository as
+local source snapshots. They were inspected but not modified. Their exact
+integration paths, observed interfaces, and recommendations are documented in
+[Update 2 — Extend the Standalone Backend Demonstration](Update_2_Extend.md).
 
-- Add concise repository-local agent instructions describing actual
-  architecture, trust boundaries, test commands, and prohibited operations.
-- Add independent CI jobs for lint, tests, coverage, static analysis,
-  dependency/secret scanning, and deterministic acceptance tests.
-- Require PR-based human review and branch protection; protect workflow and
-  authentication changes with appropriate ownership.
-- Restrict agent tools/actions to explicit allowlists and isolate untrusted
-  code execution with real OS-level boundaries.
-- Bind per-user identity to each model/tool session and enforce authorization
-  in the service, not in prompts or model-provided arguments.
-- Publish actual command output and unresolved findings; keep instructions,
-  automated checks, and operational controls clearly distinct.
+Key findings: ABCA already has a dependency DAG, topological validation,
+failure propagation, stacked-branch selection, idempotent child release, and
+substantial agent instructions/CI. E1 integration should add explicit accepted
+commit pinning and evidence requirements to those seams, not duplicate its
+scheduler. The Agentic Platform already has Cognito/JWKS middleware and
+FastMCP/stdio examples, but the inspected JWT verifier disables audience
+verification and local middleware mode injects a mock identity. Production
+billing integration must address those trust conditions, enforce customer
+ownership in the billing service, and avoid forwarding broad process
+environments to tool subprocesses. D2 should extend each reference project's
+existing quality controls with targeted acceptance and security checks rather
+than add redundant generic pipelines.
+
+The snapshots do not contain Git metadata, so their upstream revisions and
+remote CI or branch-protection state could not be established. All integration
+suggestions are proposals; no remote settings or original repository files
+were changed.

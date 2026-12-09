@@ -133,6 +133,9 @@ coverage command; no Python version or interpreter was installed or replaced.
 
 Coverage was measured on Python 3.12.3 and includes the complete suite:
 
+This table is the E6-only phase measurement. The later combined E1/E6
+measurement is recorded in [the D2 quality-gates report](d2-quality-gates.md).
+
 | Module | Statements | Missed | Coverage |
 |---|---:|---:|---:|
 | `__init__.py` | 0 | 0 | 100% |

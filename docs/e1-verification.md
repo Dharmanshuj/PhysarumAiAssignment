@@ -130,12 +130,17 @@ SQL data values are parameter-bound. The two Bandit B608 findings are caused by
 constructing a count of literal `?` markers for `IN` clauses; task IDs remain
 bound parameters and are not inserted into the SQL text.
 
+This is the historical E1-only verification snapshot, before the later D2
+review. The subsequent D2 work added narrowly scoped suppressions for these
+two reviewed B608 findings; the current Bandit policy and results are in
+[the D2 quality-gates report](d2-quality-gates.md).
+
 Subprocess calls use argument lists, `shell=False`, and timeouts. B404/B603
 flag the expected subprocess imports/calls. B607 flags the demo's `git`
 executable lookup through `PATH`; this is accepted for the local demo's trusted
 developer environment, not treated as safe for an attacker-controlled process
 environment. Counts were B404 × 3, B603 × 3, B607 × 1, and B608 × 2. No
-Bandit findings were suppressed.
+Bandit findings were suppressed at the time of this E1-only run.
 
 Repository identifiers are resolved only through the configured repository
 mapping, and coding actions come from a fixed registry. Task descriptions are
