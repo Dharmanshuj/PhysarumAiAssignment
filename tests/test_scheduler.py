@@ -120,6 +120,7 @@ def test_separate_workers_cannot_claim_same_task_concurrently(
 
     assert sum(result is not None for result in results) == 1
     assert sum(result is None for result in results) == 1
+    assert repository.get_task(task.task_id).status is TaskStatus.RUNNING
 
 
 def test_concurrent_prerequisite_completions_release_child(
@@ -410,6 +411,34 @@ def test_failure_propagates_through_multiple_dependency_levels(
 
     assert repository.get_task(child.task_id).status is TaskStatus.BLOCKED
     assert repository.get_task(grandchild.task_id).status is TaskStatus.BLOCKED
+
+
+def test_failure_reconciliation_blocks_chain_and_preserves_unrelated_task(
+    scheduler: TaskScheduler,
+    repository: TaskRepository,
+) -> None:
+    task_a = _create_task(repository, "Task A")
+    task_b = _create_task(repository, "Task B", depends_on=[task_a.task_id])
+    task_c = _create_task(repository, "Task C", depends_on=[task_b.task_id])
+    unrelated = _create_task(repository, "Independent task")
+    repository.claim_task(task_a.task_id)
+
+    repository.transition_task(
+        task_a.task_id,
+        TaskStatus.FAILED,
+        error_message="worker stopped before propagating failure",
+    )
+
+    recovered = scheduler.reconcile_waiting_tasks()
+
+    assert {task.task_id for task in recovered} == {task_b.task_id, task_c.task_id}
+    assert repository.get_task(task_a.task_id).status is TaskStatus.FAILED
+    assert repository.get_task(task_b.task_id).status is TaskStatus.BLOCKED
+    assert repository.get_task(task_c.task_id).status is TaskStatus.BLOCKED
+    assert repository.get_task(unrelated.task_id).status is TaskStatus.READY
+    assert repository.claim_task(task_b.task_id) is None
+    assert repository.claim_task(task_c.task_id) is None
+    assert scheduler.reconcile_waiting_tasks() == []
 
 
 @pytest.mark.parametrize("parent_status", [TaskStatus.WAITING, TaskStatus.READY])
