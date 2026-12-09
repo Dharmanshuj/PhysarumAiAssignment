@@ -392,7 +392,7 @@ class TaskRepository:
 
         placeholders = ", ".join("?" for _ in dependency_ids)
         return connection.execute(
-            f"SELECT * FROM tasks WHERE task_id IN ({placeholders})",
+            f"SELECT * FROM tasks WHERE task_id IN ({placeholders})",  # nosec B608
             dependency_ids,
         ).fetchall()
 
@@ -465,15 +465,13 @@ class TaskRepository:
 
         task_ids = [row["task_id"] for row in rows]
         placeholders = ", ".join("?" for _ in task_ids)
-        dependency_rows = connection.execute(
-            f"""
-            SELECT task_id, dependency_task_id
-            FROM task_dependencies
-            WHERE task_id IN ({placeholders})
-            ORDER BY task_id, dependency_task_id
-            """,
-            task_ids,
-        ).fetchall()
+        query = (
+            "SELECT task_id, dependency_task_id "
+            "FROM task_dependencies "
+            f"WHERE task_id IN ({placeholders}) "  # nosec B608
+            "ORDER BY task_id, dependency_task_id"
+        )
+        dependency_rows = connection.execute(query, task_ids).fetchall()
         dependencies_by_task: dict[str, list[str]] = {task_id: [] for task_id in task_ids}
         for dependency_row in dependency_rows:
             dependencies_by_task[dependency_row["task_id"]].append(

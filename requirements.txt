@@ -2,7 +2,7 @@ fastapi
 uvicorn
 pydantic
 httpx
-mcp
+mcp>=1.30,<2
 PyJWT
 pytest
 pytest-asyncio

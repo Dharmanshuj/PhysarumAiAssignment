@@ -1,19 +1,31 @@
 .venv/
 venv/
 __pycache__/
-*.pyc
+*.py[cod]
 
 .env
 .env.*
 !.env.example
+.secrets/
+credentials.*
+secrets.*
+*.jwt
+*.jws
+*.token
+*.key
+*.pem
 
 *.db
 *.sqlite
 *.sqlite3
+*-wal
+*-shm
 
 .pytest_cache/
 .ruff_cache/
-.coverage
+.coverage*
+coverage.xml
+coverage/
 htmlcov/
 
 .idea/
@@ -23,3 +35,8 @@ htmlcov/
 build/
 dist/
 *.egg-info/
+
+worktrees/
+.worktrees/
+tmp-workspaces/
+git-workspaces/
