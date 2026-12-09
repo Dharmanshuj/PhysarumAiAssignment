@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+pydantic
+httpx
+mcp
+PyJWT
+pytest
+pytest-asyncio
+pytest-cov
+ruff
+bandit
+pip-audit
